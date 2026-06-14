@@ -1,4 +1,4 @@
-# ESP32 Firmware Template Constitution
+# esp32-template-test Constitution
 
 ## Core Principles
 
@@ -22,9 +22,20 @@ Application/domain logic must remain separated from ESP-IDF/ESP-ADF infrastructu
 
 Every code change must be validated with the strongest practical check available. `idf.py build` is the default gate for firmware changes. `idf.py size` is required when firmware size, memory, partition, OTA or significant audio behavior may be affected. If hardware behavior changes, define hardware validation steps and report what still requires real-device testing.
 
-## Template Constraints
+## Bootstrap Decisions
 
-This repository is a template for ESP32-family firmware projects. Project-specific forks must review and set:
+- Project name: `esp32-template-test`
+- Source template: `https://github.com/diponto/esp32-template.git`
+- Main remote: `https://github.com/ovelhoandre/esp32-template-test.git`
+- Firmware status: not implemented yet; `main/app_main.c` is only an empty ESP-IDF entry point.
+- ESP-IDF is the base build system through `idf.py`.
+- ESP-ADF is prepared through `ADF_PATH` in the root CMake file, but no audio pipeline, codec, I2S pins or board support is configured yet.
+- Local host environment uses `IDF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-idf` and `ADF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-adf`.
+- Target chip, board revision, partition layout, NVS schema, connectivity contracts, codec and audio routing remain pending explicit project decisions.
+
+## Project Constraints
+
+This repository was created from an ESP32-family firmware template. Before feature implementation, the project must review and set:
 
 - ESP-IDF version and target chip
 - optional ESP-ADF version and `ADF_PATH` usage

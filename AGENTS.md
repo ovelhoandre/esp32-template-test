@@ -2,9 +2,17 @@
 
 ## Projeto
 
-Este repositório contém firmware IoT em C/C++ para dispositivos ESP32-family usando ESP-IDF e, quando aplicável, ESP-ADF.
+Este repositório contém o projeto `esp32-template-test`, firmware IoT em C/C++ para dispositivos ESP32-family usando ESP-IDF e, quando aplicável, ESP-ADF.
 
 O objetivo principal é manter firmware confiável em hardware real, diagnosticável em campo, seguro, testável e compatível com dispositivos já provisionados.
+
+Estado atual do projeto:
+
+- Estrutura ESP-IDF criada, com `CMakeLists.txt`, `main/CMakeLists.txt` e `sdkconfig.defaults`.
+- ESP-ADF preparado por `ADF_PATH` no CMake raiz, mas sem pipeline, codec, I2S ou board config definidos.
+- `main/app_main.c` é apenas um ponto de entrada vazio; firmware funcional ainda não foi implementado.
+- Target, placa, pinagem, partições, NVS, conectividade, codec e áudio seguem pendentes de especificação explícita.
+- Ambiente host local validado com `IDF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-idf` e `ADF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-adf`.
 
 ## Skills recomendadas
 

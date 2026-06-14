@@ -1,6 +1,32 @@
-# ESP32 Firmware Template
+# esp32-template-test
 
-Template para criar projetos ESP32-family com ESP-IDF, opção de ESP-ADF, GitHub Spec Kit e skills locais para Codex e Cursor.
+Projeto ESP32 criado a partir de `https://github.com/diponto/esp32-template.git`.
+
+Esta base está preparada para ESP-IDF e para ESP-ADF quando `ADF_PATH` estiver configurado. O firmware ainda não foi implementado; `main/app_main.c` existe apenas para manter a estrutura inicial do projeto ESP-IDF.
+
+## Estado Inicial
+
+- Projeto: `esp32-template-test`
+- Remoto principal: `https://github.com/ovelhoandre/esp32-template-test.git`
+- Framework base: ESP-IDF via `idf.py`
+- Áudio: ESP-ADF preparado via `ADF_PATH`, sem pipeline ou codec configurado ainda
+- Target ESP-IDF: pendente de decisão de hardware
+- Firmware: não implementado
+
+## Ambiente Local
+
+Este workspace foi preparado para usar ESP-IDF e ESP-ADF direto no host, sem container:
+
+```bash
+export IDF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-idf
+export ADF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-adf
+. "$ADF_PATH/export.sh"
+idf.py build
+```
+
+Validação realizada com ESP-IDF `v5.3.2-dirty`, ESP-ADF `v2.7-dirty`, Python 3.11, CMake 3.30.2 e Ninja 1.12.1 instalados em `~/.espressif`.
+
+O build inicial usa o target padrão do ESP-IDF (`esp32`) apenas para validar a estrutura. Defina o target real com `idf.py set-target <target>` quando a decisão de hardware for tomada.
 
 A ideia deste template é simples: você conduz o projeto pelos comandos do Spec Kit; o agente no Codex ou no Cursor executa inspeção, Git, geração de arquivos, build e validações. Você não precisa operar manualmente os scripts `.specify/`, comandos Git ou `idf.py`, salvo quando quiser conferir algo por conta própria.
 

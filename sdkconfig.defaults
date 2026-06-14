@@ -1,0 +1,8 @@
+# Project defaults are intentionally minimal at bootstrap.
+# Select the target explicitly when hardware is defined:
+#   idf.py set-target <esp32|esp32s3|esp32c3|...>
+
+# ESP-ADF v2.7 still uses pre-FreeRTOS V8 compatibility names in some
+# components. Keep this enabled until the ADF version or local audio stack no
+# longer requires it.
+CONFIG_FREERTOS_ENABLE_BACKWARD_COMPATIBILITY=y
