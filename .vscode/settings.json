@@ -1,0 +1,19 @@
+{
+  "idf.currentSetup": "/Users/lopes/Workspace/Frameworks/Espressif/esp-idf",
+  "idf.buildPath": "${workspaceFolder}/build",
+  "idf.customExtraVars": {
+    "ADF_PATH": "/Users/lopes/Workspace/Frameworks/Espressif/esp-adf",
+    "IDF_TARGET": "esp32"
+  },
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+  "C_Cpp.default.compilerPath": "/Users/lopes/.espressif/tools/xtensa-esp-elf/esp-13.2.0_20240530/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc",
+  "C_Cpp.default.cStandard": "c11",
+  "C_Cpp.default.cppStandard": "c++17",
+  "C_Cpp.default.browse.path": [
+    "${workspaceFolder}",
+    "${workspaceFolder}/components",
+    "/Users/lopes/Workspace/Frameworks/Espressif/esp-idf/components",
+    "/Users/lopes/Workspace/Frameworks/Espressif/esp-adf/components"
+  ],
+  "C_Cpp.default.browse.databaseFilename": "${workspaceFolder}/build/.vscode-browse.vc.db"
+}
