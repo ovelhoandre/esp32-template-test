@@ -2,16 +2,20 @@
 
 ## Projeto
 
-Este repositório contém o projeto `esp32-template-test`, firmware IoT em C/C++ para dispositivos ESP32-family usando ESP-IDF e, quando aplicável, ESP-ADF.
+Este repositório contém o projeto `esp32-dp-indedu`, firmware de áudio em C/C++ para `ESP32-WROOM-32E-N4` usando ESP-IDF e ESP-ADF.
 
-O objetivo principal é manter firmware confiável em hardware real, diagnosticável em campo, seguro, testável e compatível com dispositivos já provisionados.
+O objetivo principal é tocar um de quatro arquivos MP3 armazenados na flash do ESP32, selecionado por uma das quatro entradas externas `PG0`..`PG3`, com firmware confiável em hardware real, testável e seguro para operar áudio local.
 
 Estado atual do projeto:
 
 - Estrutura ESP-IDF criada, com `CMakeLists.txt`, `main/CMakeLists.txt` e `sdkconfig.defaults`.
-- ESP-ADF preparado por `ADF_PATH` no CMake raiz, mas sem pipeline, codec, I2S ou board config definidos.
+- ESP-ADF preparado por `ADF_PATH` no CMake raiz, mas sem pipeline, codec, I2S ou board config implementados.
 - `main/app_main.c` é apenas um ponto de entrada vazio; firmware funcional ainda não foi implementado.
-- Target, placa, pinagem, partições, NVS, conectividade, codec e áudio seguem pendentes de especificação explícita.
+- Target aprovado: `esp32`.
+- Hardware aprovado para firmware: `ESP32-WROOM-32E-N4`, codec `ES8311` e amplificador `TPA3118D2DAP`.
+- Escopo aprovado: `PG0 -> audio0.mp3`, `PG1 -> audio1.mp3`, `PG2 -> audio2.mp3`, `PG3 -> audio3.mp3`, com arquivos em partição na flash do ESP.
+- Fora do escopo atual: Wi-Fi, BLE, MQTT, HTTP, NVS persistente e OTA.
+- Partição de áudio, comportamento de arquivo ausente/corrompido, debounce/entrada simultânea e sequência detalhada de pipeline ainda precisam ser especificados antes da implementação.
 - Ambiente host local validado com `IDF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-idf` e `ADF_PATH=/Users/lopes/Workspace/Frameworks/Espressif/esp-adf`.
 
 ## Skills recomendadas
@@ -110,6 +114,29 @@ Nunca alterar sem autorização explícita e justificativa registrada. Quando ho
 
 Nunca fazer `erase_flash`, `idf.py flash`, alteração destrutiva de NVS ou operação destrutiva em dispositivo real sem solicitação explícita.
 
+Contratos aprovados para `esp32-dp-indedu`:
+
+- Target ESP-IDF: `esp32`
+- MCU: `ESP32-WROOM-32E-N4`
+- Codec: `ES8311`
+- Amplificador: `TPA3118D2DAP`
+- `I2C.SCL`: GPIO27
+- `I2C.SDA`: GPIO14
+- `I2S.MCLK`: GPIO0 via `R7 0R`
+- `I2S.BCLK`: GPIO26
+- `I2S.WS`: GPIO33
+- `I2S.DIN`: GPIO25
+- `I2S.DOUT`: GPIO32
+- `AUDIO.EN`: GPIO23
+- `LED.EN`: GPIO22
+- `PG0`: GPIO16 -> `audio0.mp3`
+- `PG1`: GPIO17 -> `audio1.mp3`
+- `PG2`: GPIO18 -> `audio2.mp3`
+- `PG3`: GPIO19 -> `audio3.mp3`
+- Boot seguro: amplificador desabilitado ou mudo, LED apagado, entradas PG em estado seguro e nenhum áudio antes da inicialização de GPIO, codec, I2S, partição/arquivo e estado de playback.
+
+Qualquer mudança nesses contratos exige aprovação explícita do mantenedor humano do projeto e registro nos artefatos Spec Kit ativos antes de implementação.
+
 ## Stack esperada
 
 - Linguagem principal: C/C++
@@ -118,8 +145,9 @@ Nunca fazer `erase_flash`, `idf.py flash`, alteração destrutiva de NVS ou oper
 - RTOS: FreeRTOS
 - Build: CMake via `idf.py`
 - Configuração: `sdkconfig`, `sdkconfig.defaults`, `menuconfig`
-- Persistência local: NVS
-- Conectividade: Wi-Fi, BLE/Blufi quando aplicável, MQTT, TLS
+- Persistência local: nenhuma no escopo atual; apenas arquivos MP3 em partição da flash
+- Conectividade: nenhuma no escopo atual
+- OTA: fora do escopo atual
 - Logs: `ESP_LOGx`
 - Erros: `esp_err_t`
 
@@ -809,4 +837,5 @@ Ao terminar uma alteração, responder com:
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan
+at specs/001-offline-mp3-playback/plan.md
 <!-- SPECKIT END -->

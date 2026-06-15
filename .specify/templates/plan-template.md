@@ -22,13 +22,13 @@
 
 **Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Storage/Data**: [for esp32-dp-indedu: ESP flash audio partition with audio0.mp3..audio3.mp3, no NVS unless constitution is amended]
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Testing**: [for esp32-dp-indedu: idf.py build, idf.py size, and unit tests for logic that can run without hardware]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Target Platform**: [for esp32-dp-indedu: ESP-IDF target esp32, ESP32-WROOM-32E-N4]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Project Type**: [for esp32-dp-indedu: offline ESP32 audio firmware using ESP-IDF and ESP-ADF]
 
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
 
@@ -40,7 +40,20 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Product scope remains an offline four-input flash-audio player, unless the
+  constitution is explicitly amended.
+- ESP-IDF target remains `esp32`; no feature may silently switch target.
+- Approved GPIO/I2C/I2S/audio contracts remain unchanged or have owner-approved
+  Spec Kit rationale, impact analysis and validation plan.
+- PG input mapping remains `PG0 -> audio0.mp3`, `PG1 -> audio1.mp3`,
+  `PG2 -> audio2.mp3`, `PG3 -> audio3.mp3`, unless explicitly amended.
+- Flash audio partition impact is documented for any audio asset change.
+- No Wi-Fi, BLE, MQTT, HTTP, NVS persistence or OTA is introduced without a
+  constitution amendment.
+- Architecture keeps input selection, flash asset lookup, GPIO/I2S/codec,
+  amplifier control and audio pipeline in separate boundaries.
+- Validation plan includes `idf.py build`, `idf.py size`, unit tests and any
+  required real-board audio checks.
 
 ## Project Structure
 
@@ -65,39 +78,18 @@ specs/[###-feature]/
 -->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+main/
+└── app_main.c
+
+components/
+├── app/ or domain/       # input-to-audio rules and playback state
+├── storage/              # flash audio asset lookup, no NVS unless amended
+├── drivers/              # PG inputs, LED, amplifier enable
+├── audio/                # ESP-ADF pipeline, codec/I2S, decoder integration
+└── platform/             # ESP32-DP-IndEdu board constants and init sequence
 
 tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+└── unit/                 # host-testable domain/config/state-machine logic
 ```
 
 **Structure Decision**: [Document the selected structure and reference the real

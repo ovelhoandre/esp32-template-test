@@ -78,6 +78,27 @@
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
 
+## Firmware & Hardware Context *(mandatory for esp32-dp-indedu)*
+
+<!--
+  Fill this section for every firmware feature. If a field is not affected,
+  write "No change" rather than deleting it.
+-->
+
+**Target/MCU**: ESP-IDF `esp32`, ESP32-WROOM-32E-N4
+
+**Hardware Contracts Affected**: [GPIO, I2C, I2S, codec, amplifier, flash partition, or "No change"]
+
+**Input Mapping Impact**: [PG0->audio0.mp3, PG1->audio1.mp3, PG2->audio2.mp3, PG3->audio3.mp3, or "No change"]
+
+**Audio Asset Impact**: [audio files, partition layout, missing/corrupt file behavior, or "No change"]
+
+**Connectivity/Persistence/OTA**: [Must remain none unless constitution is amended]
+
+**Safe Boot Impact**: [amplifier muted/disabled, LED off, PG inputs safe, or "No change"]
+
+**Validation Required**: [`idf.py build`, `idf.py size`, unit tests, hardware audio checks]
+
 ## Requirements *(mandatory)*
 
 <!--
@@ -97,6 +118,14 @@
 
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
+
+### Firmware Contract Requirements
+
+- **FCR-001**: Feature MUST preserve approved pinout and electrical functions, or document owner-approved changes.
+- **FCR-002**: Feature MUST preserve offline operation with no Wi-Fi, BLE, MQTT, HTTP, NVS persistence or OTA unless the constitution is amended.
+- **FCR-003**: Feature MUST preserve `PG0 -> audio0.mp3`, `PG1 -> audio1.mp3`, `PG2 -> audio2.mp3`, `PG3 -> audio3.mp3` unless explicitly amended.
+- **FCR-004**: Feature MUST define behavior for missing, corrupt or unsupported MP3 assets when audio playback is affected.
+- **FCR-005**: Feature MUST preserve safe boot: no audible output until GPIO, flash asset lookup, codec, I2S and amplifier state are initialized.
 
 ### Key Entities *(include if feature involves data)*
 

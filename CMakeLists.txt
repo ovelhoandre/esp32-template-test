@@ -12,4 +12,6 @@ if(DEFINED ENV{ADF_PATH} AND NOT "$ENV{ADF_PATH}" STREQUAL "")
 endif()
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-project(esp32-template-test)
+project(esp32-dp-indedu)
+
+fatfs_create_spiflash_image(audio "${CMAKE_CURRENT_LIST_DIR}/audio" FLASH_IN_PROJECT)

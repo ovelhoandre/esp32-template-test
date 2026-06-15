@@ -9,7 +9,10 @@ description: "Task list template for feature implementation"
 
 **Prerequisites**: plan.md (required), spec.md (required for user stories), research.md, data-model.md, contracts/
 
-**Tests**: The examples below include test tasks. Tests are OPTIONAL - only include them if explicitly requested in the feature specification.
+**Tests**: For esp32-dp-indedu firmware behavior, include unit tests for
+host-testable logic and validation tasks for `idf.py build` and `idf.py size`.
+Hardware audio checks are required when playback, codec, I2S, amplifier or flash
+audio assets are affected.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing of each story.
 
@@ -21,10 +24,11 @@ description: "Task list template for feature implementation"
 
 ## Path Conventions
 
-- **Single project**: `src/`, `tests/` at repository root
+- **ESP-IDF firmware**: `main/`, `components/`, `tests/unit/` at repository root
+- **Component boundaries**: `components/app` or `components/domain`, `components/storage`, `components/drivers`, `components/audio`, `components/platform`
 - **Web app**: `backend/src/`, `frontend/src/`
 - **Mobile**: `api/src/`, `ios/src/` or `android/src/`
-- Paths shown below assume single project - adjust based on plan.md structure
+- Paths shown below are examples - adjust based on plan.md structure
 
 <!--
   ============================================================================
@@ -63,12 +67,12 @@ description: "Task list template for feature implementation"
 
 Examples of foundational tasks (adjust based on your project):
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+- [ ] T004 Define or verify ESP-IDF target and project defaults in sdkconfig.defaults
+- [ ] T005 [P] Define board constants for approved GPIO/I2C/I2S/audio contracts
+- [ ] T006 [P] Define flash audio partition and asset naming contract
+- [ ] T007 Create base playback state model and input-to-audio mapping
+- [ ] T008 Configure local logging for boot, input selection and playback failures
+- [ ] T009 Setup unit-test harness for host-testable firmware logic
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -80,12 +84,12 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 1 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 1 ⚠️
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T010 [P] [US1] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T011 [P] [US1] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T010 [P] [US1] Unit test for [domain/state/input mapping] in tests/unit/test_[name].c
+- [ ] T011 [P] [US1] Unit test for [flash asset/fade behavior/error mapping] in tests/unit/test_[name].c
 
 ### Implementation for User Story 1
 
@@ -106,10 +110,10 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 2 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 2 ⚠️
 
-- [ ] T018 [P] [US2] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T019 [P] [US2] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T018 [P] [US2] Unit test for [domain/state/input mapping] in tests/unit/test_[name].c
+- [ ] T019 [P] [US2] Unit test for [flash asset/fade behavior/error mapping] in tests/unit/test_[name].c
 
 ### Implementation for User Story 2
 
@@ -128,10 +132,10 @@ Examples of foundational tasks (adjust based on your project):
 
 **Independent Test**: [How to verify this story works on its own]
 
-### Tests for User Story 3 (OPTIONAL - only if tests requested) ⚠️
+### Tests for User Story 3 ⚠️
 
-- [ ] T024 [P] [US3] Contract test for [endpoint] in tests/contract/test_[name].py
-- [ ] T025 [P] [US3] Integration test for [user journey] in tests/integration/test_[name].py
+- [ ] T024 [P] [US3] Unit test for [domain/state/input mapping] in tests/unit/test_[name].c
+- [ ] T025 [P] [US3] Unit test for [flash asset/fade behavior/error mapping] in tests/unit/test_[name].c
 
 ### Implementation for User Story 3
 
@@ -154,7 +158,10 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] TXXX [P] Documentation updates in docs/
 - [ ] TXXX Code cleanup and refactoring
 - [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
+- [ ] TXXX [P] Additional unit tests in tests/unit/
+- [ ] TXXX Run `idf.py build`
+- [ ] TXXX Run `idf.py size`
+- [ ] TXXX Run real-board audio validation when playback hardware is affected
 - [ ] TXXX Security hardening
 - [ ] TXXX Run quickstart.md validation
 

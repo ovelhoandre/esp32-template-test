@@ -1,16 +1,22 @@
-# esp32-template-test
+# esp32-dp-indedu
 
 Projeto ESP32 criado a partir de `https://github.com/diponto/esp32-template.git`.
 
-Esta base está preparada para ESP-IDF e para ESP-ADF quando `ADF_PATH` estiver configurado. O firmware ainda não foi implementado; `main/app_main.c` existe apenas para manter a estrutura inicial do projeto ESP-IDF.
+Esta base está preparada para ESP-IDF e ESP-ADF no host. O firmware ainda não
+foi implementado; `main/app_main.c` existe apenas para manter a estrutura
+inicial do projeto ESP-IDF.
 
 ## Estado Inicial
 
-- Projeto: `esp32-template-test`
+- Projeto/produto: `esp32-dp-indedu`
+- Repositório: `esp32-template-test`
 - Remoto principal: `https://github.com/ovelhoandre/esp32-template-test.git`
 - Framework base: ESP-IDF via `idf.py`
-- Áudio: ESP-ADF preparado via `ADF_PATH`, sem pipeline ou codec configurado ainda
-- Target ESP-IDF: pendente de decisão de hardware
+- Áudio: ESP-ADF preparado via `ADF_PATH`
+- Target ESP-IDF: `esp32`
+- Hardware base: `ESP32-WROOM-32E-N4`, codec `ES8311`, amplificador `TPA3118D2DAP`
+- Escopo: tocar `audio0.mp3`..`audio3.mp3` de uma partição na flash, selecionados por `PG0`..`PG3`
+- Fora do escopo atual: Wi-Fi, BLE, MQTT, HTTP, NVS persistente e OTA
 - Firmware: não implementado
 
 ## Ambiente Local
@@ -26,7 +32,7 @@ idf.py build
 
 Validação realizada com ESP-IDF `v5.3.2-dirty`, ESP-ADF `v2.7-dirty`, Python 3.11, CMake 3.30.2 e Ninja 1.12.1 instalados em `~/.espressif`.
 
-O build inicial usa o target padrão do ESP-IDF (`esp32`) apenas para validar a estrutura. Defina o target real com `idf.py set-target <target>` quando a decisão de hardware for tomada.
+O target aprovado pela constituição do projeto é `esp32`.
 
 A ideia deste template é simples: você conduz o projeto pelos comandos do Spec Kit; o agente no Codex ou no Cursor executa inspeção, Git, geração de arquivos, build e validações. Você não precisa operar manualmente os scripts `.specify/`, comandos Git ou `idf.py`, salvo quando quiser conferir algo por conta própria.
 
